@@ -37,6 +37,12 @@ async def test_html_artifact_served_byte_for_byte_with_csp(client):
     # This wrapper page is the one place that actually embeds an iframe of
     # its own /raw content, so it's the one place frame-src 'self' belongs.
     assert "frame-src 'self'" in page_resp.headers["content-security-policy"]
+    # Screen wake lock is the only browser feature delegated to the frame,
+    # and the sandbox must stay free of allow-same-origin.
+    assert (
+        '<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
+        'allow="screen-wake-lock" '
+    ) in page_resp.text
 
 
 async def test_markdown_artifact_is_sanitized(client):
@@ -466,6 +472,7 @@ async def test_react_artifact_view_page_embeds_sandboxed_iframe(client):
     # Same iframe-wrapper CSP treatment as html format — see
     # test_html_artifact_served_byte_for_byte_with_csp.
     assert "frame-src 'self'" in resp.headers["content-security-policy"]
+    assert 'allow="screen-wake-lock"' in resp.text
 
 
 async def test_react_artifact_raw_route_wraps_source_for_babel(client):

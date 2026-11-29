@@ -747,7 +747,10 @@ async def view_artifact(artifact_id: str) -> Response:
     page = (
         f"<!doctype html><title>{title}</title>{_THEME_TOKENS_CSS}{_THEME_SCRIPT}"
         "<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>"
-        f'<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="/a/{safe_id}/raw"></iframe>'
+        # allow="screen-wake-lock": the sandbox gives the frame an opaque
+        # origin, which the browser's default permissions policy refuses.
+        '<iframe sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" '
+        f'allow="screen-wake-lock" src="/a/{safe_id}/raw"></iframe>'
     )
     # frame-src 'self' is only needed here, to embed the same-origin /raw
     # iframe above — the markdown/code branches above never embed an

@@ -60,6 +60,16 @@ imposes. Every vendored asset the app itself needs (Mermaid, KaTeX,
 fonts) is bundled same-origin under `/static` — zero external network
 calls from any served page, a hard project-wide rule, not a preference.
 
+**One browser feature is delegated to that iframe: screen wake lock**
+(`allow="screen-wake-lock"`), so an artifact such as a recipe page can
+keep the screen on. Without the attribute the request fails with
+`NotAllowedError`, because the sandboxed frame has an opaque origin and
+the feature's default policy only covers the page's own origin. It
+applies to every `html` and `react` artifact, shared ones included. The
+cost of abuse is battery drain while the page is visible, and it grants no
+network, cookie or same-origin access. Treat any further `allow` entry
+(camera, microphone, geolocation, ...) as a separate security decision.
+
 **React artifacts — scoped deliberately, not a full bundler.** Claude's own
 `Artifact` tool supports React components that `import` arbitrary npm
 packages (recharts, lucide-react, ...) resolved from a CDN at render time.
