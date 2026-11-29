@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.3] - 2026-11-29
+
+### Fixed
+
+- `html` and `react` artifacts can now keep the screen awake with the Screen
+  Wake Lock API, which was refused inside the artifact frame. The frame
+  delegates only that feature; artifacts still have no cookie, same-origin or
+  network access.
+
 ## [1.4.2] - 2026-11-23
 
 ### Changed

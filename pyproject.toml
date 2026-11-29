@@ -1,6 +1,6 @@
 [project]
 name = "renderdesk"
-version = "1.4.2"
+version = "1.4.3"
 description = "Self-hosted MCP artifact store"
 requires-python = ">=3.11"
 dependencies = [
